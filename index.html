@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Primer Parcial</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://code.jquery.com/jquery-4.0.0.js"
+        integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="bg-gray-950 text-white">
+
+    <!-- MODAL -->
+     <div id="modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden px-4">
+        <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 w-full max-w-md">
+            <div class="flex items-center justify-between mb-5">
+                <h2 class="text-lg font-bold text-white">Contactar</h2>
+                <button id="cerrar-modal" class="text-gray-500 hover:text-white transition-colors">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">Nombre</label>
+                    <input id="nombre" type="text" placeholder="Tu nombre"
+                        class="w-full bg-gray-950 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-600 transition-colors" />
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">Correo</label>
+                    <input id="correo" type="email" placeholder="tu@correo.com"
+                        class="w-full bg-gray-950 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-600 transition-colors" />
+                </div>
+                <div>
+                    <label class="text-xs text-gray-400 block mb-1">Asunto</label>
+                    <input id="asunto" type="text" placeholder="Asunto del mensaje"
+                        class="w-full bg-gray-950 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-blue-600 transition-colors" />
+                </div>
+            </div>
+
+            <div id="mensaje-respuesta" class="hidden mt-3 text-sm text-center rounded-lg px-3 py-2"></div>
+
+            <div class="flex gap-3 mt-5">
+                <button id="btn-cancelar"
+                    class="flex-1 px-4 py-2 rounded-lg border border-gray-700 text-gray-400 hover:border-gray-500 hover:text-white text-sm transition-colors">
+                    Cancelar
+                </button>
+                <button id="btn-enviar"
+                    class="flex-1 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> Enviar
+                </button>
+            </div>
+        </div>
+     </div>
+
+    <nav class="bg-gray-950 border-b border-gray-800 flex items-center px-6 py-3">
+        <a href="#" class="text-gray-300 text-sm"> SantillánRicardo </a>
+        <div class="ml-auto flex items-center gap-2.5">
+            <i class="fa-regular fa-flag text-gray-300"></i>
+            <i class="fa-solid fa-flag text-gray-300"></i>
+            <input type="checkbox" id="" class="accent-blue-500">
+        </div>
+    </nav>
+
+    <div class="mx-auto px-4 md:px-6 pt-7">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 md:col-span-2 relative overflow-hidden">
+                <span
+                    class="mono inline-block text-blue-500 text-sm bg-blue-950 border border-gray-800 rounded px-2.5 py-0.5 uppercase mb-4">
+                    Desarrollador jr
+                </span>
+                <h1 class="text-4xl md:text-7xl font-bold text-white mb-2">
+                    Ricardo Santillán
+                </h1>
+                <p class="text-gray-400 text-base md:text-lg mb-4">
+                    Desarrollador web full stack con experiencia en tecnologías modernas como
+                    <span class="text-blue-400">Laravel</span>,
+                    <span class="text-blue-400">Next.js</span>,
+                    <span class="text-blue-400">Python</span>.
+                </p>
+                <div class="flex gap-4 flex-wrap">
+                    <button id="btn-contactar" class="px-4 py-2 rounded bg-blue-600 mr-4 flex items-center gap-2 hover:bg-blue-700 transition-colors">
+                        <i class="fa-solid fa-envelope"></i> Contactar
+                    </button>
+                    <button class="px-4 py-2 rounded border border-gray-600 hover:border-gray-500 transition-colors">
+                        Ver proyectos <i class="fa-solid fa-arrow-down"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 relative overflow-hidden">
+                <span class="text-white text-2xl">Estadísticas</span>
+
+                <div class="bg-gray-850 border border-gray-700 rounded-xl px-3 py-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-yellow-500">20</span>
+                        <div
+                            class="w-8 h-8 rounded-lg flex items-center justify-center bg-yellow-950 border border-yellow-900">
+                            <i class="fa-solid fa-file text-yellow-500"></i>
+                        </div>
+                    </div>
+                    <span class="text-gray-600 text-sm">Proyectos Finalizados</span>
+                </div>
+                <div class="bg-gray-850 border border-gray-700 rounded-xl px-3 py-3">
+                    <div class="flex justify-between items-center">
+                        <span class="mono text-3xl font-bold text-green-500">2</span>
+                        <div
+                            class="w-8 h-8 rounded-lg flex items-center justify-center bg-green-950 border border-green-900">
+                            <i class="fa-solid fa-calendar text-green-500"></i>
+                        </div>
+                    </div>
+                    <span class="text-gray-600 text-sm">Años de experiencia</span>
+                </div>
+                <div class="bg-gray-850 border border-gray-700 rounded-xl px-3 py-3">
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-red-500">5</span>
+                        <div
+                            class="w-8 h-8 rounded-lg flex items-center justify-center bg-red-950 border border-red-900">
+                            <i class="fa-solid fa-code text-red-500"></i>
+                        </div>
+                    </div>
+                    <span class="text-gray-600 text-sm">Lenguajes de programación</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-7">
+            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 md:col-span-2 relative overflow-hidden">
+                <span class="mono block text-2xl text-blue-700 mb-3.5">Proyecto destacado</span>
+
+                <div
+                    class="h-50 bg-gradient-to-br from-blue-950 to-black border border-gray-700 rounded-xl flex items-center justify-center mb-4">
+                    <div class="text-center relative">
+                        <div class="text-blue-500 text-4xl mb-2"> <i class="fa-solid fa-graduation-cap"></i></div>
+                        <div class="text-white text-sm uppercase">Sistema escolar / Laravel</div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-white font-bold text-lg">Sistema de gestión escolar</h2>
+                    <span
+                        class="inline-flex items-center gap-2 text-xs text-green-500 bg-green-950 border border-green-800 rounded px-2.5 py-1">
+                        <span class="w-1 h-1 rounded-full bg-green-500"></span> Finalizado
+                    </span>
+                </div>
+                <p class="text-gray-200 text-lg mb-2">
+                    Aplicación web completa para administrar el flujo académico de una institución educativa.
+                </p>
+                <ul class="mb-4">
+                    <li class="flex items-center gap-2 text-sm text-gray-400"><i
+                            class="fa-solid fa-circle-check text-green-500 text-xs"></i> Registro y gestión de alumnos
+                    </li>
+                    <li class="flex items-center gap-2 text-sm text-gray-400"><i
+                            class="fa-solid fa-circle-check text-green-500 text-xs"></i> Asignación y control de
+                        materias</li>
+                    <li class="flex items-center gap-2 text-sm text-gray-400"><i
+                            class="fa-solid fa-circle-check text-green-500 text-xs"></i> Captura y consulta de
+                        calificaciones</li>
+                    <li class="flex items-center gap-2 text-sm text-gray-400"><i
+                            class="fa-solid fa-circle-check text-green-500 text-xs"></i> Panel administrativo con roles
+                    </li>
+                    <li class="flex items-center gap-2 text-sm text-gray-400"><i
+                            class="fa-solid fa-circle-check text-green-500 text-xs"></i> Autenticación segura de
+                        usuarios</li>
+                </ul>
+                <div class="flex gap-3 flex-wrap">
+                    <span
+                        class="inline-block text-xs text-gray-400 bg-gray-950 border border-gray-700 rounded px-2 py-0.5">Laravel</span>
+                    <span
+                        class="inline-block text-xs text-gray-400 bg-gray-950 border border-gray-700 rounded px-2 py-0.5">Tailwind
+                        CSS</span>
+                    <span
+                        class="inline-block text-xs text-gray-400 bg-gray-950 border border-gray-700 rounded px-2 py-0.5">MySQL</span>
+                    <span
+                        class="inline-block text-xs text-gray-400 bg-gray-950 border border-gray-700 rounded px-2 py-0.5">PHP</span>
+                </div>
+            </div>
+
+            <div class="bg-gray-900 border border-gray-800 rounded-2xl p-6 relative overflow-hidden">
+                <span class="text-lg text-blue-700">Lenguajes & Herramientas</span>
+                <div class="flex items-center gap-2.5 py-2.5">
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center bg-violet-950 ">
+                        <i class="fa-brands fa-php text-violet-500"> </i>
+                    </div>
+                    <span class="text-xs text-white w-20">PHP</span>
+                    <div class="flex-1 h-[3px] bg-violet-900 rounded-full overflow-hidden">
+                        <div class="h-full w-[70%] bg-violet-500 rounded-full"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5 py-2.5">
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center bg-yellow-950"><i
+                            class="fa-brands fa-js text-yellow-400"></i>
+                    </div>
+                    <span class="text-xs text-white w-20">JavaScript</span>
+                    <div class="flex-1 h-[3px] bg-yellow-900 rounded-full overflow-hidden">
+                        <div class="h-full w-[50%] bg-yellow-500 rounded-full"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5 py-2.5">
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center bg-green-950">
+                        <i class="fa-brands fa-python text-green-500"></i>
+                    </div>
+                    <span class="text-xs text-white w-20">Python</span>
+                    <div class="flex-1 h-[3px] bg-green-900 rounded-full overflow-hidden">
+                        <div class="h-full w-[40%] bg-green-500 rounded-full"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5 py-2.5">
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center bg-sky-950">
+                        <i class="fa-solid fa-database text-sky-500"></i>
+                    </div>
+                    <span class="text-xs text-white w-20">MySQL</span>
+                    <div class="flex-1 h-[3px] bg-sky-900 rounded-full overflow-hidden">
+                        <div class="h-full w-[90%] bg-sky-400 rounded-full"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5 py-2.5">
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center bg-orange-950">
+                        <i class="fa-brands fa-html5 text-orange-500"></i>
+                    </div>
+                    <span class="text-xs text-white w-20">HTML/CSS</span>
+                    <div class="flex-1 h-[3px] bg-orange-900 rounded-full overflow-hidden">
+                        <div class="h-full w-[95%] bg-orange-500 rounded-full"></div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2.5 py-2.5">
+                    <div class="w-8 h-8 rounded-md flex items-center justify-center bg-rose-950"><i
+                            class="fa-brands fa-git-alt text-rose-500"></i></div>
+                    <span class="text-xs text-white w-20">Git</span>
+                    <div class="flex-1 h-[3px] bg-rose-900 rounded-full overflow-hidden">
+                        <div class="h-full w-[30%] bg-rose-500 rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div>
+            <div class="mb-5">
+                <span class="text-blue-700 text-3xl">Actividad</span>
+                <div class="flex items-center gap-3 flex-wrap mb-2 mt-1">
+                    <h2 class="text-xl font-bold text-white">Laboratorio</h2>
+                    <span class="text-xs text-gray-400 bg-gray-950 border border-gray-700 rounded px-2 py-0.5">
+                        Proyectos realizados: 8
+                    </span>
+                </div>
+                <p class="text-gray-400 text-sm ">
+                    Proyectos personales, experimentos y prototipos relacionados con el desarrollo web y otras
+                    tecnologías.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                <div
+                    class="bg-gray-900 border border-gray-800 hover:border-gray-700 rounded-2xl px-5 py-4 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-violet-950 mt-0.5">
+                        <i class="fa-solid fa-diagram-project text-violet-500"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm text-white mb-1">Gestión de proyectos</div>
+                        <p class="text-xs text-gray-400">Uso de herramientas como Trello y Jira para
+                            organizar tareas, establecer plazos y colaborar con equipos de desarrollo.</p>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-gray-900 border border-gray-800 hover:border-gray-700 rounded-2xl px-5 py-4 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-sky-950 mt-0.5">
+                        <i class="fa-solid fa-users text-sky-400"></i>
+                    </div>
+                    <div>
+                        <div class="text-sm text-white mb-1">Colaboración en equipo</div>
+                        <p class="text-xs text-gray-400">Participación en proyectos de código abierto y
+                            equipos de desarrollo para crear aplicaciones web colaborativas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'https://diane-domesticable-eliz.ngrok-free.dev/enviar';
+
+        $('#btn-contactar').on('click', function() {
+            $('#modal').removeClass('hidden');
+            $('#mensaje-respuesta').addClass('hidden').text('');
+            $('#nombre, #correo, #asunto').val('');
+        });
+
+        $('#cerrar-modal, #btn-cancelar').on('click', function() {
+            $('#modal').addClass('hidden');
+        });
+
+        $('#modal').on('click', function(e) {
+            if (e.target.id === 'modal') {
+                $('#modal').addClass('hidden');
+            }
+        });
+
+        $('#btn-enviar').on('click', function() {
+            const nombre = $('#nombre').val().trim();
+            const correo = $('#correo').val().trim();
+            const asunto = $('#asunto').val().trim();
+
+            if (!nombre || !correo || !asunto) {
+                $('#mensaje-respuesta').removeClass('hidden text-green-500 bg-green-950 border-green-800')
+                    .addClass('text-red-500 bg-red-950 border-red-800')
+                    .text('Por favor, completa todos los campos.');
+                return;
+            }
+
+            $('#btn-enviar').prop('disabled', true).html('<i class="fa-solid fa-spinner fa-spin"></i> Enviando...');
+
+            $.ajax({
+                url: API_URL,
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ nombre, correo, asunto }),
+                success: function(res) {
+                    $('#mensaje-respuesta').removeClass('hidden text-red-500 bg-red-950 border-red-800')
+                        .addClass('text-green-500 bg-green-950 border-green-800')
+                        .text('Mensaje enviado correctamente');
+                    $('#nombre, #correo, #asunto').val('');
+                },
+                error: function(xhr) {
+                    $('#mensaje-respuesta').removeClass('hidden text-green-500 bg-green-950 border-green-800')
+                        .addClass('text-red-500 bg-red-950 border-red-800')
+                        .text('Error al enviar el mensaje');
+                },
+                complete: function() {
+                    $('#btn-enviar').prop('disabled', false).html('<i class="fa-solid fa-paper-plane"></i> Enviar');
+                }
+
+        });
+    });
+
+    </script>
+
+</body>
+
+</html>
